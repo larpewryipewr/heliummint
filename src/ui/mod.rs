@@ -123,7 +123,20 @@ pub fn launch(root: PathBuf, paths: Vec<PathBuf>) {
 impl App {
     fn build(self: &Rc<Self>) {
         let win = &self.window;
-        win.set_default_size(1200, 774);
+        // Measure the work area before mapping the window. An initial resize
+        // after mapping otherwise gets charged to the editor pane by GTK.
+        let area = gdk::Display::default()
+            .and_then(|d| d.primary_monitor().or_else(|| d.monitor(0)))
+            .map(|m| m.workarea());
+        let (width, height) = area
+            .map(|r| {
+                (
+                    (r.width() - 40).clamp(620, 1200),
+                    (r.height() - 70).clamp(455, 774),
+                )
+            })
+            .unwrap_or((1200, 774));
+        win.set_default_size(width, height);
         win.set_position(gtk::WindowPosition::Center);
         win.set_title(&format!("{} — Helium Mint", name(&self.root)));
         LOGO.with(|p| win.set_icon(Some(p)));
@@ -203,8 +216,7 @@ impl App {
         fill(&work, &horizontal);
         pack(&work, &self.right);
         self.vertical.pack1(&self.center, true, false);
-        self.vertical.pack2(&self.terminal, false, false);
-        self.vertical.set_position(464);
+        self.vertical.pack2(&self.terminal, true, true);
         self.center.set_homogeneous(false);
         self.left.set_hhomogeneous(false);
         self.center.add_named(&self.welcome(), "welcome");
@@ -265,20 +277,9 @@ impl App {
         win.show_all();
         self.findbar.hide();
         self.terminal.hide();
-        self.show_agents(true);
+        self.show_agents(width >= 1040);
         self.center.set_visible_child_name("welcome");
         self.show_explorer();
-        if let Some(display) = gdk::Display::default() {
-            if let Some(monitor) = display.primary_monitor().or_else(|| display.monitor(0)) {
-                let area = monitor.workarea();
-                if area.width() < 1080 {
-                    self.show_agents(false);
-                }
-                if area.width() < 1250 || area.height() < 820 {
-                    win.resize((area.width() - 40).max(620), (area.height() - 70).max(490));
-                }
-            }
-        }
         self.status("Готово");
     }
 

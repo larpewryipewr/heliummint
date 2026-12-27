@@ -3,6 +3,7 @@
 set -eu
 temp=$(mktemp -d)
 export HOME="$temp" GDK_BACKEND=x11 NO_AT_BRIDGE=1 GSETTINGS_BACKEND=memory
+export SHELL=/bin/sh
 printf 'fn main() {}\n' > "$temp/test.rs"
 "$1" "$temp" "$temp/test.rs" &
 pid=$!
@@ -19,3 +20,12 @@ grep -q '^// Mint' "$temp/test.rs"
 grep -q '^fn main()' "$temp/test.rs"
 kill -0 "$pid"
 echo 'GTK open, edit and save passed'
+xdotool key ctrl+grave
+sleep 0.8
+xdotool type --delay 35 'printf mint > terminal-check'
+xdotool key Return
+sleep 0.5
+grep -qx mint "$temp/terminal-check"
+xdotool key ctrl+grave
+kill -0 "$pid"
+echo 'VTE command in project directory passed'

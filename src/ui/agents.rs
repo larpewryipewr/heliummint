@@ -142,9 +142,6 @@ impl App {
             self.shell()
         } else {
             self.terminal.show();
-            if let Some(term) = self.terminal.nth_page(self.terminal.current_page()) {
-                term.grab_focus();
-            }
         }
     }
     fn shell(self: &Rc<Self>) {
@@ -219,6 +216,9 @@ impl App {
         });
         let term = terminal::spawn(&self.root, exe, args, active);
         class(&term, "term");
+        // Key releases from the opening shortcut can arrive before GTK
+        // maps the child. Only direct keyboard focus to a mapped terminal.
+        term.connect_map(|widget| widget.grab_focus());
         let tab = row(8);
         pack(&tab, &icon("Terminal", 14, LIME));
         let title = label(title, "");
@@ -262,7 +262,6 @@ impl App {
             self.vertical
                 .set_position((self.vertical.allocated_height() * 63 / 100).max(145));
         }
-        term.grab_focus();
     }
 
     fn connection_help(&self) {

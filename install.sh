@@ -34,7 +34,7 @@ Exec="$escaped" -- %F
 Icon=heliummint
 StartupWMClass=Heliummint
 Terminal=false
-Categories=Development;IDE;TextEditor;
+Categories=Development;IDE;
 MimeType=text/plain;text/x-python;text/x-rust;application/json;text/markdown;
 Keywords=Code;Editor;Rust;MCP;
 DESKTOP
