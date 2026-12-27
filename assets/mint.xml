@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="helium-mint" name="Helium Mint" version="1.0">
+  <author>Helium Mint</author>
+  <style name="text" foreground="#d9e0e5" background="#171a1e"/>
+  <style name="selection" background="#364a5f" foreground="#ffffff"/>
+  <style name="cursor" foreground="#c2fb72"/>
+  <style name="current-line" background="#20252b"/>
+  <style name="line-numbers" foreground="#687482" background="#171a1e"/>
+  <style name="current-line-number" foreground="#c2fb72"/>
+  <style name="draw-spaces" foreground="#46505d"/>
+  <style name="bracket-match" foreground="#c1fb71" background="#344326" bold="true"/>
+  <style name="bracket-mismatch" foreground="#ff7786" underline="true"/>
+  <style name="search-match" foreground="#15191b" background="#f7cf71"/>
+  <style name="def:comment" foreground="#88949e" italic="true"/>
+  <style name="def:constant" foreground="#f9b37c"/>
+  <style name="def:string" foreground="#bcdf8d"/>
+  <style name="def:number" foreground="#f9ae83"/>
+  <style name="def:type" foreground="#79d9cc"/>
+  <style name="def:identifier" foreground="#d7e3ed"/>
+  <style name="def:keyword" foreground="#c498ff"/>
+  <style name="def:statement" foreground="#ca9bf5"/>
+  <style name="def:preprocessor" foreground="#f1989c"/>
+  <style name="def:operator" foreground="#83d7ca"/>
+  <style name="def:function" foreground="#8cc8ff"/>
+  <style name="def:special-char" foreground="#fec98d"/>
+  <style name="def:error" foreground="#fa8291" underline="error"/>
+  <style name="def:warning" foreground="#ffcf83"/>
+  <style name="def:heading" foreground="#b7f66a" bold="true"/>
+  <style name="def:link-text" foreground="#83c0fc" underline="true"/>
+  <style name="def:doc-comment" foreground="#90aa97" italic="true"/>
+</style-scheme>

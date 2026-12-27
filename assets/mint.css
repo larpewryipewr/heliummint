@@ -1,0 +1,82 @@
+window.mint, .mint .paper, .mint .paper > viewport,
+.mint notebook > stack, .mint .canvas { background-color: #171a1e; color: #dce2e5; }
+.mint { font-family: "Inter", "Noto Sans", "DejaVu Sans", sans-serif; font-size: 13px; }
+.mint headerbar, headerbar.mint {
+    background: #111417; color: #dce3e5; min-height: 47px; padding: 1px 9px;
+    box-shadow: none; border: 0; border-bottom: 1px solid #282d32;
+}
+.mint button, headerbar.mint button {
+    background: transparent; box-shadow: none; border: 1px solid transparent;
+    color: #cbd4da; font-weight: normal; border-radius: 6px; padding: 4px 7px;
+    transition: none; min-height: 21px; min-width: 16px; text-shadow: none;
+}
+.mint button:hover, headerbar.mint button:hover { background-color: #292f36; color: #fff; }
+.mint button:active, .mint button:checked, .mint button.selected { background-color: #2e3930; color: #c0f772; }
+.mint button:disabled { opacity: 0.6; }
+.mint button.compact { padding: 1px 4px; min-width: 14px; min-height: 20px; }
+.mint .panel, .mint .panel viewport, .mint .panel treeview, .mint .panel list, .mint .panel row {
+    background: #14171b; color: #c4ced7;
+}
+.mint .rail { background:#101316; border-right: 1px solid #272b31; padding: 9px 6px; }
+.mint .rail button { padding: 7px; min-width: 20px; min-height: 21px; border-radius: 8px; }
+.mint .rail .selected { box-shadow: inset 2px 0 #b6f35e; }
+.mint .panel-title { padding: 11px 11px 9px 15px; }
+.mint .title { color: #ecf1f3; font-weight: 700; font-size: 14px; }
+.mint .kicker { color: #95a0ad; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+.mint .folder-title { padding: 6px 12px; color:#dce5eb; font-weight: 600; }
+.mint .micro { font-size: 11px; color:#93a1af; }
+.mint .caption { font-size: 12px; color:#9ba8b5; }
+.mint .accent { color: #b7ee72; }
+.mint .error { color: #ffa08a; }
+.mint .brand { color: #f0f3f5; font-size: 15px; font-weight: 700; }
+.mint .headline { color: #f6f7f8; font-size: 32px; font-weight: 800; letter-spacing: -0.5px; }
+.mint .version { background: #283426; color: #baf47b; border-radius: 5px; padding: 3px 7px; font-size:11px; font-weight:bold; }
+.mint .quick, headerbar.mint button.quick { background: #1d2228; border-color:#303740; min-height: 22px; padding: 4px 10px; }
+.mint .quick:hover { background:#262c33; }
+.mint .key { font-size: 11px; border:1px solid #36404a; border-bottom-width: 2px; padding: 1px 6px; color:#b0bec9; background:#242a30; border-radius:4px; }
+.mint .welcome { padding: 15px; }
+.mint .welcome button { padding: 10px 12px; font-size: 14px; color:#e2e8eb; }
+.mint button.primary { background:#b9f468; color:#162009; padding: 6px 13px; font-weight:600; }
+.mint button.primary:hover { background:#cffc93; }
+.mint .welcome button.primary { padding: 11px 13px; }
+.mint button.primary .key { border-color:#92c546; background:#b9f468; color:#243814; }
+.mint .welcome .subheading { font-size:14px; color:#97a5b0; }
+.mint .panel treeview { -GtkTreeView-horizontal-separator: 6; -GtkTreeView-vertical-separator: 9; padding:0; }
+.mint .panel treeview:selected, .mint .panel row:selected { background:#2a3731; color:#dafcb0; }
+.mint .panel treeview:hover, .mint .panel row:hover { background:#232930; }
+.mint treeview.view.expander { color:#8d9ba4; }
+.mint paned { -GtkPaned-handle-size: 1; }
+.mint paned > separator { background:#2a2e34; min-width:1px; min-height:1px; border:none; }
+.mint notebook { border:0; padding:0; background:#14171b; }
+.mint notebook > header { border:0; background:#121518; padding:0; margin:0; box-shadow:inset 0 -1px #272c31; }
+.mint notebook > header > tabs { margin:0; padding:0; }
+.mint notebook > header > tabs > tab {
+    border:0; padding:6px 9px 6px 13px; margin:0; min-height:27px; background:#14171b; color:#99a6b0;
+    box-shadow:inset -1px 0 #272c31, inset 0 -1px #272c31;
+}
+.mint notebook > header > tabs > tab:checked { color:#e7edf1; background:#171a1e; box-shadow:inset 0 2px #b4f55c, inset -1px 0 #292e34; }
+.mint .crumb { color:#99a8b4; font-size:12px; padding:7px 16px; border-bottom:1px solid #22272d; }
+.mint .status { background:#111417; border-top: 1px solid #2b3036; padding:0 12px; min-height:27px; color:#a5b2bc; font-size:12px; }
+.mint .status button { font-size:12px; min-height:17px; padding:1px 4px; }
+.mint .agents { border-left:1px solid #2a2e34; }
+.mint .agent { background:#1b2025; border-color:#2b323a; padding: 9px; }
+.mint .agent:hover { background:#232a30; border-color:#46505a; }
+.mint .agenticon { background:#252c33; padding:6px; border-radius:7px; }
+.mint .searchbar { padding:7px 9px; background:#1b2025; border-bottom:1px solid #292e34; }
+.mint entry { color:#eef3f6; background:#111418; border:1px solid #353d46; border-radius:6px; box-shadow:none; padding:3px 7px; min-height:24px; caret-color:#b9f468; }
+.mint entry:focus { border-color:#a6d963; }
+.mint separator { background:#2a3036; }
+.mint scrollbar, .mint scrollbar trough { background:transparent; border:none; }
+.mint scrollbar slider { background:#46505b; border-radius:6px; min-width:6px; min-height:6px; }
+.mint scrollbar slider:hover { background:#65727f; }
+.mint .code {font-family:"JetBrains Mono","Cascadia Mono","DejaVu Sans Mono",monospace; }
+.mint .console > header > tabs > tab { font-size: 12px; min-height:21px; padding: 3px 8px; }
+.mint .console > header > tabs > tab:checked { box-shadow:inset 0 -2px #b9f468; }
+.mint .console, .mint .console > stack, .mint .term { background:#111417; }
+.mint .term { padding: 6px 10px; }
+.mint .mcp-card { border-top:1px solid #2a3036; padding:14px; }
+.mint .changes { font-family:monospace; font-size:13px; padding:8px; }
+.mint .removed { background:#432a2e; color:#ffc4c4; }
+.mint .added { background:#203d2d; color:#bff7cb; }
+
+.mint switch:checked {background:#95cc50;}

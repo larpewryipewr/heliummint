@@ -1,0 +1,27 @@
+[package]
+name = "heliummint"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+description = "Helium Mint — a lightweight native GTK code editor with a live MCP bridge"
+license = "MIT"
+repository = "https://github.com/larpewryipewr/heliummint"
+default-run = "heliummint"
+
+[dependencies]
+gtk = { version = "0.18.2", features = ["v3_24"] }
+sourceview4 = "0.5.0"
+serde_json = "1"
+tiny_http = "0.12"
+getrandom = "0.3"
+tempfile = "3"
+async-channel = "2.5"
+ureq = { version = "3", default-features = false }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = "s"
+strip = true
+codegen-units = 8
